@@ -1,0 +1,92 @@
+$bg: #0d1117;
+$panel: #161b22;
+$panel-strong: #1c2430;
+$border: #2a3348;
+$text: #e6edf3;
+$muted: #8b949e;
+$accent: #ff2d78;
+$green: #3fb950;
+$cyan: #58a6ff;
+
+.logout-thanks-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(circle at 22% 18%, rgba($accent, 0.16), transparent 26rem),
+        radial-gradient(circle at 78% 72%, rgba($cyan, 0.16), transparent 26rem),
+        linear-gradient(135deg, #0d1117 0%, #121826 54%, #101318 100%);
+    color: $text;
+}
+
+.logout-thanks-card {
+    width: min(100%, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid $border;
+    border-radius: 8px;
+    background:
+        radial-gradient(circle at 78% 18%, rgba($cyan, 0.18), transparent 18rem),
+        rgba($panel, 0.94);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+
+    h1 {
+        max-width: 540px;
+        margin: 0;
+        font-size: clamp(2.2rem, 6vw, 4.2rem);
+        line-height: 1.02;
+        letter-spacing: 0;
+    }
+}
+
+.logout-thanks-brand {
+    color: $text;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+.logout-thanks-eyebrow {
+    margin: 0 0 0.75rem;
+    color: $green;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.logout-thanks-message {
+    max-width: 490px;
+    margin: 1.25rem 0 0;
+    color: $text;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.logout-thanks-note {
+    margin: 1rem 0 0;
+    color: $muted;
+    font-size: 0.92rem;
+}
+
+.logout-thanks-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding: 0 1.15rem;
+    border: 1px solid rgba($accent, 0.65);
+    border-radius: 8px;
+    background-color: $accent;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+}

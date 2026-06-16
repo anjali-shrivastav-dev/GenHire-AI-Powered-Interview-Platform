@@ -1,0 +1,628 @@
+$bg: #0d1117;
+$panel: #161b22;
+$panel-strong: #1c2430;
+$border: #2a3348;
+$text: #e6edf3;
+$muted: #8b949e;
+$accent: #ff2d78;
+$green: #3fb950;
+$amber: #f5a623;
+$cyan: #58a6ff;
+
+/* =========================
+   PAGE
+========================= */
+
+.landing-page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 78% 28%, rgba($cyan, 0.18), transparent 28rem),
+        linear-gradient(135deg, #0d1117 0%, #121826 54%, #101318 100%);
+
+    color: $text;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.landing-nav {
+    position: relative;
+    z-index: 2;
+
+    width: min(1120px, calc(100% - 2rem));
+
+    margin: 0 auto;
+
+    padding: 1.25rem 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__brand {
+        color: $text;
+        text-decoration: none;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+.landing-link {
+    color: $muted;
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:hover {
+        color: $text;
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.landing-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 1.15rem;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba($accent, 0.65);
+
+    background-color: $accent;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        opacity: 0.95;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(255, 45, 120, 0.2);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    &--small {
+        min-height: 36px;
+        padding: 0 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    &--ghost {
+        background-color: rgba($panel, 0.72);
+        border-color: $border;
+        color: $text;
+    }
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.landing-hero {
+    position: relative;
+    z-index: 1;
+
+    width: min(1120px, calc(100% - 2rem));
+
+    flex: 1;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
+
+    gap: clamp(2rem, 5vw, 4.5rem);
+
+    align-items: center;
+
+    padding: clamp(2.5rem, 6vh, 4rem) 0 2rem;
+}
+
+.landing-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.landing-eyebrow {
+    margin: 0 0 0.9rem;
+
+    color: $green;
+
+    font-size: 0.78rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+}
+
+.landing-hero h1 {
+    margin: 0;
+
+    max-width: 620px;
+
+    font-size: clamp(2.45rem, 5.6vw, 4.9rem);
+
+    line-height: 1.02;
+}
+
+.landing-copy {
+    max-width: 590px;
+
+    margin: 1.25rem 0 0;
+
+    color: $muted;
+
+    font-size: 1.05rem;
+
+    line-height: 1.7;
+}
+
+.landing-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+}
+
+/* =========================
+   VISUALS
+========================= */
+
+.landing-visual {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    opacity: 0.96;
+}
+
+.mock-window {
+    position: absolute;
+
+    border: 1px solid rgba($border, 0.9);
+
+    border-radius: 16px;
+
+    background-color: rgba($panel, 0.88);
+
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.38);
+
+    backdrop-filter: blur(16px);
+}
+
+.mock-window--main {
+    top: 5%;
+    right: 0;
+
+    width: min(100%, 430px);
+
+    min-height: 310px;
+
+    padding: 1rem;
+}
+
+.mock-window__top {
+    display: flex;
+    gap: 0.4rem;
+
+    padding-bottom: 1rem;
+
+    border-bottom: 1px solid $border;
+
+    span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background-color: $border;
+    }
+}
+
+.mock-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+
+    margin: 1.25rem 0;
+
+    strong {
+        font-size: 4.2rem;
+        line-height: 1;
+        color: $green;
+    }
+
+    span {
+        color: $muted;
+        font-weight: 700;
+    }
+}
+
+.mock-list {
+    display: grid;
+    gap: 0.75rem;
+
+    span {
+        height: 18px;
+
+        border-radius: 999px;
+
+        background:
+            linear-gradient(
+                90deg,
+                $panel-strong,
+                rgba($cyan, 0.28)
+            );
+
+        &:nth-child(2) {
+            width: 82%;
+        }
+
+        &:nth-child(3) {
+            width: 68%;
+        }
+
+        &:nth-child(4) {
+            width: 76%;
+        }
+    }
+}
+
+.mock-window--side {
+    left: 0;
+    top: 48%;
+
+    width: 230px;
+
+    padding: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.mock-chip {
+    padding: 0.6rem 0.75rem;
+
+    border-radius: 10px;
+
+    background-color: rgba($cyan, 0.13);
+
+    border: 1px solid rgba($cyan, 0.32);
+
+    color: #9fcbff;
+
+    font-size: 0.88rem;
+
+    font-weight: 700;
+
+    &--green {
+        background-color: rgba($green, 0.13);
+        border-color: rgba($green, 0.32);
+        color: #8ee89f;
+    }
+
+    &--amber {
+        background-color: rgba($amber, 0.13);
+        border-color: rgba($amber, 0.32);
+        color: #ffd28a;
+    }
+}
+
+.mock-window--plan {
+    right: 40px;
+    bottom: 4%;
+
+    width: min(72%, 300px);
+
+    padding: 1rem;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 0.7rem;
+
+    span {
+        min-height: 70px;
+
+        display: flex;
+        align-items: end;
+
+        padding: 0.65rem;
+
+        border-radius: 10px;
+
+        background-color: $panel-strong;
+
+        color: $muted;
+
+        font-size: 0.78rem;
+
+        font-weight: 800;
+    }
+}
+
+/* =========================
+   STRIP
+========================= */
+
+.landing-strip {
+    position: relative;
+    z-index: 2;
+
+    width: min(1120px, calc(100% - 2rem));
+
+    margin: 0 auto 1.5rem;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1px;
+
+    overflow: hidden;
+
+    border: 1px solid $border;
+
+    border-radius: 14px;
+
+    background-color: $border;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        padding: 1rem;
+
+        background-color: rgba($panel, 0.9);
+    }
+
+    strong {
+        font-size: 0.9rem;
+    }
+
+    span {
+        color: $muted;
+        font-size: 0.82rem;
+    }
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.test-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+}
+
+.test-modal__backdrop {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.72);
+
+    backdrop-filter: blur(8px);
+}
+
+.test-modal__box {
+    position: relative;
+
+    z-index: 1000000;
+
+    width: min(100%, 440px);
+
+    padding: 2rem;
+
+    border-radius: 20px;
+
+    border: 1px solid $border;
+
+    background-color: rgba($panel, 0.98);
+
+    color: $text;
+
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+
+    animation: modalPop 0.25s ease;
+}
+
+.test-modal__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+.test-close {
+    position: absolute;
+
+    top: 1rem;
+    right: 1rem;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+
+    &:hover {
+        background: rgba(255,255,255,0.15);
+    }
+}
+
+.start-modal__copy {
+    margin-top: 1rem;
+
+    color: $muted;
+
+    line-height: 1.6;
+}
+
+.start-modal__login {
+    margin-top: 1.2rem;
+
+    color: $muted;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+
+    a {
+        color: $accent;
+        text-decoration: none;
+        font-weight: 700;
+    }
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes modalPop {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 840px) {
+
+    .landing-hero {
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding: 2.5rem 0 1.25rem;
+
+        gap: 1.75rem;
+    }
+
+    .landing-visual {
+        min-height: 390px;
+    }
+
+    .mock-window--main {
+        width: min(100%, 430px);
+    }
+
+    .mock-window--side {
+        width: 210px;
+    }
+
+    .mock-window--plan {
+        right: 0;
+        width: min(86%, 300px);
+    }
+
+    .landing-strip {
+        grid-template-columns: 1fr;
+
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .landing-nav {
+        align-items: flex-start;
+
+        gap: 1rem;
+
+        flex-direction: column;
+    }
+
+    .landing-nav__actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .landing-hero h1 {
+        font-size: 2.45rem;
+        line-height: 1.06;
+    }
+
+    .landing-copy {
+        font-size: 0.96rem;
+    }
+
+    .test-modal__box {
+        padding: 1.5rem;
+    }
+
+    .test-modal__buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .landing-button {
+        width: 100%;
+    }
+}
